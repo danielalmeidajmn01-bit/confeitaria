@@ -7,7 +7,7 @@ const products = [
   { id: "pote", name: "Bolo de chocolate com decoração: morangos e brigadeiros", category: "Bolos", categories: ["bolos"], group: "potes", price: 150, palette: ["#ae7051", "#f4d9b8"], image: "Assets/bolo_de_anirvesario.jpeg", description: "Um bolo especial para celebrar aniversários, preparado com carinho e cheio de sabor.", ingredients: "Farinha de trigo, ovos, leite, açúcar e recheio do sabor escolhido. Contém glúten, leite e ovos." },
   { id: "morango", name: "bolo vintage", category: "Bolos", categories: ["bolos"], group: "personalizados", price: 100, palette: ["#bd5260", "#f6b8ad"], image: "Assets/bolo_hell_30.jpeg", description: "Massa leve, creme delicado e morangos para um encontro bonito entre frescor e doçura.", ingredients: "Farinha de trigo, ovos, leite, açúcar, creme e morango. Contém glúten, leite e ovos." },
   { id: "mousse", name: "bolo especial de natal", category: "Bolos", categories: ["bolos"], group: "personalizados", price: 95, palette: ["#754635", "#d79b7c"], image: "Assets/bolo_natalino.jpeg", description: "Bolos personalizados preparados com carinho para celebrar datas especiais e momentos inesquecíveis.", ingredients: "Chocolate, creme de leite, ovos e açúcar. Contém leite e ovos." },
-  { id: "brigadeiro", name: "Cento de docinhos tradicional", category: "Brigadeiros", categories: ["brigadeiros"], group: "brigadeiros", price: 170, palette: ["#85513c", "#e7b17e"], image: "Assets/brigadeiro_1.jpeg", description: "Brigadeiros enrolados um a um, com sabor de festa e cobertura à sua escolha. Vendidos por dúzia.", ingredients: "Leite condensado, chocolate, manteiga e confeitos. Contém leite; consulte os ingredientes dos confeitos." },
+  { id: "brigadeiro", name: "Cento de docinhos tradicional", category: "Brigadeiros", categories: ["brigadeiros"], group: "brigadeiros", price: 170, palette: ["#85513c", "#e7b17e"], image: "Assets/brigadeiro_1.jpeg", description: "Brigadeiros enrolados um a um, com sabor de festa e cobertura à sua escolha .", ingredients: "Leite condensado, chocolate, manteiga e confeitos. Contém leite; consulte os ingredientes dos confeitos." },
   { id: "cenoura", name: "bolo caseiro sem cobertura", category: "Bolos", categories: ["bolos", "sem-cobertura"], group: "sem-cobertura", price: 38, palette: ["#cc854b", "#f5ca91"], image: "Assets/bolo_ sem_copertura.jpeg", description: "Massa fofinha e saborosa, preparada artesanalmente e perfeita para o café da tarde.", ingredients: "Farinha de trigo, cenoura, ovos, leite, açúcar e óleo. Contém glúten, leite e ovos." },
   { id: "sonho", name: "Bolo de mêsversario", category: "Bolos", categories: ["bolos"], group: "potes", price: 95, palette: ["#8b513e", "#d7a178"], image: "Assets/bolo_de _nené.jpeg", description: "Um bolo especial para comemorar seu aniversário, preparado com carinho e feito sob encomenda.", ingredients: "Farinha de trigo, ovos, leite, açúcar e recheio do sabor escolhido. Contém glúten, leite e ovos." }
 ];
@@ -42,7 +42,7 @@ function renderProducts(filter = "todos") {
       </a>
       <div class="product-card-copy">
         <h3><a href="product.html?produto=${encodeURIComponent(product.id)}">${product.name}</a></h3>
-        <p class="product-price">${money(product.price)} 
+        <p class="product-price">A partir de ${money(product.price)}</p>
         <a class="product-add" href="product.html?produto=${encodeURIComponent(product.id)}">Adicionar ao carrinho <span aria-hidden="true">→</span></a>
       </div>
     </article>`).join("");
@@ -60,12 +60,12 @@ function renderProductDetail() {
   document.querySelector("#product-description").textContent = product.description;
   document.querySelector("#product-full-description").textContent = `${product.description} Cada encomenda é preparada artesanalmente. Escolha o tamanho e o recheio desejados e fale com a Tati para confirmar a disponibilidade da data.`;
   document.querySelector("#product-ingredients").textContent = product.ingredients;
-  document.querySelector("#product-price").textContent = `${money(product.price)} ${product.group === "brigadeiros" ? "/ dúzia" : product.group === "potes" ? "/ unidade" : "a partir de"}`;
+  document.querySelector("#product-price").textContent = `A partir de ${money(product.price)}`;
   document.querySelector("#product-detail-visual").innerHTML = product.image
     ? `<img class="cake-illustration" src="${product.image}" alt="${product.name}">`
     : cakeIllustration(product, products.indexOf(product));
   const sizeSelect = document.querySelector("#product-size");
-  const sizeOptions = product.group === "potes" ? ["1 unidade", "6 unidades", "12 unidades"] : product.group === "brigadeiros" ? ["1 dúzia", "2 dúzias", "3 dúzias"] : ["P (serve 8 a 10 pessoas)", "M (serve 15 a 20 pessoas)", "G (serve 25 a 30 pessoas)"];
+  const sizeOptions = product.group === "potes" ? ["P (serve 8 a 10 pessoas)", "M (serve 15 a 20 pessoas)", "G (serve 25 a 30 pessoas)"] : product.group === "brigadeiros" ? ["P (serve 8 a 10 pessoas)", "M (serve 15 a 20 pessoas)", "G (serve 25 a 30 pessoas)"] : ["P (serve 8 a 10 pessoas)", "M (serve 15 a 20 pessoas)", "G (serve 25 a 30 pessoas)"];
   sizeSelect.innerHTML = sizeOptions.map((option, index) => `<option value="${option}" ${index === 0 ? "selected" : ""}>${option}</option>`).join("");
 }
 
