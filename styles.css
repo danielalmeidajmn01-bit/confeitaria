@@ -27,7 +27,7 @@ img, svg { display: block; max-width: 100%; }
 .site-header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); border-bottom: 1px solid rgba(17,17,17,.06); backdrop-filter: blur(12px); }
 .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border: 1px solid var(--color-primary); border-radius: 50%; color: var(--color-primary); font: italic 700 26px/1 var(--font-display); }
+.brand-mark { width: 43px; height: 43px; display: block; object-fit: cover; border: 1px solid var(--color-primary); border-radius: 50%; }
 .brand-name { display: flex; flex-direction: column; font: 700 21px/1 var(--font-display); letter-spacing: -.5px; }
 .brand-name i { color: var(--color-primary); font-weight: 700; }
 .brand-name small { margin-top: 6px; font: 600 7px/1 var(--font-sans); letter-spacing: 1.7px; color: #777; }
@@ -224,21 +224,15 @@ h1 em, h2 em { color: var(--color-primary); font-weight: 700; }
 .instagram-link { display: inline-flex; gap: 6px; margin-top: 13px; color: var(--color-primary-hover); font-size: 11px; font-weight: 600; }
 .instagram-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; margin-top: 34px; }
 .insta-tile { position: relative; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; background: #f6e1d3; }
-.insta-two { background: #f3e5d7; }.insta-three { background: #f2d7cd; }.insta-four { background: #e8d4c4; }.insta-five { background: #f8e9d9; }
-.mini-cake { position: relative; width: 65%; height: 44%; border-radius: 7px 7px 30% 30%; background: #e9b59a; box-shadow: 0 15px 18px rgba(92,62,43,.13); }
-.mini-cake::before { position: absolute; content: ""; top: -17%; left: -5%; width: 110%; height: 25%; border-radius: 50%; background: #fff7eb; box-shadow: inset 0 -3px 0 rgba(217,114,32,.2); }
-.mini-cake::after { position: absolute; content: "✿  ✿  ✿"; top: -33%; left: 12%; color: #f08632; font-size: 11px; letter-spacing: 4px; }
-.cake-pink { background: #d9857e; }.cake-orange { background: #e6a56e; }.cake-cream { background: #e4c4a4; }
-.mini-cupcake { position: relative; width: 45%; height: 35%; margin-top: 20px; border-radius: 0 0 8px 8px; background: repeating-linear-gradient(90deg,#ce8f70 0 8px,#e6b494 8px 12px); }
-.mini-cupcake::before { position: absolute; content: ""; width: 125%; height: 80%; top: -68%; left: -12%; border-radius: 55% 55% 28% 28%; background: #fff5eb; box-shadow: inset -5px -5px #f1d8c6; }
-.mini-cupcake::after { position: absolute; content: ""; width: 12px; height: 12px; top: -82%; left: 43%; border-radius: 50%; background: #db776e; }
-.mini-brownie { width: 58%; height: 43%; background: repeating-linear-gradient(0deg,#704632 0 12px,#8c5a40 12px 16px); transform: rotate(-9deg); box-shadow: 0 12px 15px rgba(92,62,43,.15); }
+.insta-photo { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.insta-tile:hover .insta-photo { transform: scale(1.05); }
 .insta-hover { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; background: rgba(82,49,32,.36); font-size: 30px; opacity: 0; transition: opacity .25s ease; }
 .insta-tile:hover .insta-hover { opacity: 1; }
 
 .site-footer { color: #fff; background: #111; }
 .footer-main { display: grid; grid-template-columns: 1.15fr .8fr 1.25fr 1fr; gap: 42px; padding-top: 57px; padding-bottom: 48px; }
 .brand-light .brand-mark { border-color: #f4a365; color: #f4a365; }.brand-light .brand-name small { color: #aaa; }.brand-light .brand-name i { color: #f4a365; }
+.footer-brand .brand-mark { width: 100px; height: 100px; border: 0; border-radius: 0; }
 .footer-brand > p { margin: 20px 0 15px; color: #b8b2ad; font: italic 16px/1.6 var(--font-display); }
 .footer-instagram { color: #f0a36d; font-size: 10px; }
 .footer-column { display: flex; flex-direction: column; gap: 9px; }
@@ -377,7 +371,7 @@ h1 em, h2 em { color: var(--color-primary); font-weight: 700; }
   .class-form-card { padding: 27px 22px 22px; }.class-form-card h3 { font-size: 21px; }.whatsapp-form input, .whatsapp-form select, .whatsapp-form textarea { font-size: 11px; }
   .team-section { padding-bottom: 55px; }.heading-description { font-size: 11px; }.team-grid { gap: 12px; margin-top: 30px; }.team-portrait { aspect-ratio: 1/1.1; }.team-portrait span { width: 58px; height: 58px; font-size: 31px; }.team-card h3 { margin-top: 10px; font-size: 11px; }.team-card p { font-size: 8px; }
   .testimonial-section { padding: 60px 0 51px; }.testimonial-layout { grid-template-columns: 1fr; gap: 24px; }.testimonial-intro { padding-left: 0; }.testimonial-intro h2 { font-size: 34px; }.testimonial-intro > p:not(.eyebrow) { max-width: 360px; font-size: 10px; }.carousel-controls { margin-top: 15px; }.testimonial-card { min-height: 230px; padding: 31px 25px; }.testimonial-quote { min-height: 65px; font-size: 15px; }.quote-mark { right: 15px; font-size: 80px; }
-  .instagram-section { padding-bottom: 61px; }.instagram-grid { grid-template-columns: repeat(3,1fr); gap: 7px; margin-top: 25px; }.insta-four, .insta-five { display: none; }
+  .instagram-section { padding-bottom: 61px; }.instagram-grid { grid-template-columns: repeat(3,1fr); gap: 7px; margin-top: 25px; }
   .footer-main { grid-template-columns: 1fr 1fr; gap: 29px 18px; padding-top: 40px; padding-bottom: 35px; }.footer-brand > p { font-size: 14px; }.footer-column h3 { font-size: 14px; }.footer-column a, .footer-column span { font-size: 8px; }.footer-contact { padding: 5px 0 0; }.footer-contact p { font-size: 15px; }.footer-bottom { gap: 10px; font-size: 7px; }
   .whatsapp-float { right: 13px; bottom: 13px; width: 43px; height: 43px; }
   .breadcrumbs { padding: 17px 0; font-size: 8px; }
